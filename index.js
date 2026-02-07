@@ -1,5 +1,6 @@
 const express = require("express");
 const path = require("path");
+
 // middleware
 const logger = require("./middleware/logger");
 
@@ -13,24 +14,35 @@ const deleteBookRouter = require("./routers/deleteBook");
 const getBookDownLoadRouter = require("./routers/getBookDownLoad");
 
 const app = express();
+
+// Настройка EJS
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
+
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use(logger);
 
+// Главная страница - редирект на книги
+app.get("/", (req, res) => {
+  res.redirect("/books");
+});
+
+app.use(getBooksRouter);
+app.use(deleteBookRouter);
+app.use(putBookRouter);
+app.use(getBookRouter);
+app.use(postBookRouter);
+
 app.use("/api", loginRouter);
-
 app.use("/api", getBooksRouter);
-
 app.use("/api", getBookRouter);
-
 app.use("/api", postBookRouter);
-
 app.use("/api", putBookRouter);
-
 app.use("/api", deleteBookRouter);
-
 app.use("/api", getBookDownLoadRouter);
 
 app.listen(process.env.PORT || 3000);

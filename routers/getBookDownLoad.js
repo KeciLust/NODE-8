@@ -21,7 +21,7 @@ router.get("/books/:id/download", (req, res) => {
     const fileName = path.basename(book[bookById].fileBook);
     res.download(filePath, fileName);
   } else {
-    res.status(404).json({ message: `Book not found` });
+    res.status(404).json({ message: `Книга не найдена` });
   }
 });
 

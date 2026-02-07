@@ -5,15 +5,18 @@ const Book = require("../models/Book");
 const fileMulter = require("../middleware/file");
 const { v4: uuid } = require("uuid");
 
-router.post("/books", fileMulter.single("fileBook"), (req, res) => {
+router.post("/books/create", fileMulter.single("fileBook"), (req, res) => {
   const { book } = stor;
   const { title, description, authors, favorite, fileName, fileCover } =
     req.body;
-  const { path } = req.file;
-  if ({ path }) {
+  
+  let fileBook = "";
+  if (req.file) {
+    const { path } = req.file;
     const normalizedPath = path.replace(/\\/g, "/").replace("public/", "");
     fileBook = normalizedPath;
   }
+  
   const newBook = new Book(
     title,
     description,
@@ -22,8 +25,44 @@ router.post("/books", fileMulter.single("fileBook"), (req, res) => {
     fileName,
     fileCover,
     fileBook,
-    (id = uuid())
+    uuid()
   );
+  
+  book.push(newBook);
+  
+  // Если запрос от формы - редирект на страницу книги
+  if (req.accepts("html")) {
+    res.redirect(`/books/${newBook.id}`);
+  } else {
+    // Если API запрос - возвращаем JSON
+    res.json(newBook);
+  }
+});
+
+// POST /books - для API совместимости
+router.post("/books", fileMulter.single("fileBook"), (req, res) => {
+  const { book } = stor;
+  const { title, description, authors, favorite, fileName, fileCover } =
+    req.body;
+  
+  let fileBook = "";
+  if (req.file) {
+    const { path } = req.file;
+    const normalizedPath = path.replace(/\\/g, "/").replace("public/", "");
+    fileBook = normalizedPath;
+  }
+  
+  const newBook = new Book(
+    title,
+    description,
+    authors,
+    favorite,
+    fileName,
+    fileCover,
+    fileBook,
+    uuid()
+  );
+  
   book.push(newBook);
   res.json(newBook);
 });

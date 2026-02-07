@@ -2,14 +2,39 @@ const express = require("express");
 const router = express.Router();
 const stor = require("../public/books/storage");
 
+// Страница редактирования книги (должна быть ДО роута :id)
+router.get("/books/update/:id", (req, res) => {
+  const { id } = req.params;
+  const { book } = stor;
+  const foundBook = book.find((el) => el.id === id);
+
+  if (foundBook) {
+    res.render("update", { book: foundBook });
+  } else {
+    res.status(404).send("Книга не найдена");
+  }
+});
+
+// Просмотр конкретной книги - HTML страница или JSON
 router.get("/books/:id", (req, res) => {
   const { id } = req.params;
   const { book } = stor;
   const bookById = book.findIndex((el) => el.id === id);
+  
   if (bookById !== -1) {
-    res.json(book[bookById]);
+    // Если запрос от браузера - возвращаем HTML
+    if (req.accepts("html")) {
+      res.render("view", { book: book[bookById] });
+    } else {
+      // Если API запрос - возвращаем JSON
+      res.json(book[bookById]);
+    }
   } else {
-    res.status(404).json({ message: `Book not found` });
+    if (req.accepts("html")) {
+      res.status(404).send("Книга не найдена");
+    } else {
+      res.status(404).json({ message: `Книга не найдена` });
+    }
   }
 });
 
