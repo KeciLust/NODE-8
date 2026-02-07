@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 const stor = require("../public/books/storage");
 
-// Страница редактирования книги (должна быть ДО роута :id)
+
 router.get("/books/update/:id", (req, res) => {
   const { id } = req.params;
   const { book } = stor;
@@ -15,18 +15,17 @@ router.get("/books/update/:id", (req, res) => {
   }
 });
 
-// Просмотр конкретной книги - HTML страница или JSON
+
 router.get("/books/:id", (req, res) => {
   const { id } = req.params;
   const { book } = stor;
   const bookById = book.findIndex((el) => el.id === id);
   
   if (bookById !== -1) {
-    // Если запрос от браузера - возвращаем HTML
+
     if (req.accepts("html")) {
       res.render("view", { book: book[bookById] });
     } else {
-      // Если API запрос - возвращаем JSON
       res.json(book[bookById]);
     }
   } else {

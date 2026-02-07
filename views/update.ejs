@@ -132,11 +132,11 @@
 </head>
 <body>
     <div class="container">
-        <a href="/books/<%= book.id %>" class="back-link">← Назад к книге</a>
+        <a href="/api/books/<%= book.id %>" class="back-link">← Назад к книге</a>
         
         <h1>✏️ Редактировать книгу</h1>
 
-        <form action="/books/update/<%= book.id %>" method="POST">
+        <form action="/api/books/update/<%= book.id %>" method="POST">
             <div class="form-group">
                 <label for="title">Название <span class="required">*</span></label>
                 <input type="text" id="title" name="title" value="<%= book.title || '' %>" required placeholder="Введите название книги">
@@ -183,7 +183,7 @@
 
             <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Сохранить изменения</button>
-                <a href="/books/<%= book.id %>" class="btn btn-secondary">Отмена</a>
+                <a href="/api/books/<%= book.id %>" class="btn btn-secondary">Отмена</a>
             </div>
         </form>
     </div>

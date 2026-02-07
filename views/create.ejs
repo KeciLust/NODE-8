@@ -125,11 +125,11 @@
 </head>
 <body>
     <div class="container">
-        <a href="/books" class="back-link">← Назад к списку</a>
+        <a href="/api/books" class="back-link">← Назад к списку</a>
         
         <h1>📖 Добавить новую книгу</h1>
 
-        <form action="/books/create" method="POST" enctype="multipart/form-data">
+        <form action="/api/books/create" method="POST" enctype="multipart/form-data">
             <div class="form-group">
                 <label for="title">Название <span class="required">*</span></label>
                 <input type="text" id="title" name="title" required placeholder="Введите название книги">
@@ -170,7 +170,7 @@
 
             <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Сохранить книгу</button>
-                <a href="/books" class="btn btn-secondary">Отмена</a>
+                <a href="/api/books" class="btn btn-secondary">Отмена</a>
             </div>
         </form>
     </div>

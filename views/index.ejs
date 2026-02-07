@@ -134,7 +134,7 @@
     <div class="container">
         <h1>📚 Библиотека книг</h1>
         
-        <a href="/books/create" class="btn">+ Добавить книгу</a>
+        <a href="/api/books/create" class="btn">+ Добавить книгу</a>
 
         <% if (books.length === 0) { %>
             <div class="empty-state">
@@ -154,9 +154,9 @@
                             <div class="book-description"><%= book.description %></div>
                         <% } %>
                         <div class="book-actions">
-                            <a href="/books/<%= book.id %>" class="btn-view">Просмотр</a>
-                            <a href="/books/update/<%= book.id %>" class="btn-edit">Изменить</a>
-                            <a href="/books/delete/<%= book.id %>" class="btn-delete" onclick="return confirm('Удалить книгу?')">Удалить</a>
+                            <a href="/api/books/<%= book.id %>" class="btn-view">Просмотр</a>
+                            <a href="/api/books/update/<%= book.id %>" class="btn-edit">Изменить</a>
+                            <a href="/api/books/delete/<%= book.id %>" class="btn-delete" onclick="return confirm('Удалить книгу?')">Удалить</a>
                         </div>
                     </div>
                 <% }); %>

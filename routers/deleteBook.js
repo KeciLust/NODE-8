@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 const stor = require("../public/books/storage");
 
-// DELETE для API
+
 router.delete("/books/:id", (req, res) => {
   const { id } = req.params;
   const { book } = stor;
@@ -15,7 +15,7 @@ router.delete("/books/:id", (req, res) => {
   }
 });
 
-// GET для удаления через браузер (ссылка)
+
 router.get("/books/delete/:id", (req, res) => {
   const { id } = req.params;
   const { book } = stor;
@@ -23,13 +23,13 @@ router.get("/books/delete/:id", (req, res) => {
   
   if (bookIndex !== -1) {
     book.splice(bookIndex, 1);
-    res.redirect("/books");
+    res.redirect("/api/books");
   } else {
     res.status(404).send("Книга не найдена");
   }
 });
 
-// POST для удаления через форму
+
 router.post("/books/delete/:id", (req, res) => {
   const { id } = req.params;
   const { book } = stor;
@@ -37,7 +37,7 @@ router.post("/books/delete/:id", (req, res) => {
   
   if (bookIndex !== -1) {
     book.splice(bookIndex, 1);
-    res.redirect("/books");
+    res.redirect("/api/books");
   } else {
     res.status(404).send("Книга не найдена");
   }

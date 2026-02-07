@@ -28,21 +28,20 @@ app.use(logger);
 
 // Главная страница - редирект на книги
 app.get("/", (req, res) => {
-  res.redirect("/books");
+  res.redirect("/api/books");
 });
 
-app.use(getBooksRouter);
-app.use(deleteBookRouter);
-app.use(putBookRouter);
-app.use(getBookRouter);
-app.use(postBookRouter);
 
 app.use("/api", loginRouter);
 app.use("/api", getBooksRouter);
+app.use("/api", deleteBookRouter);
+app.use("/api", putBookRouter);
 app.use("/api", getBookRouter);
 app.use("/api", postBookRouter);
-app.use("/api", putBookRouter);
-app.use("/api", deleteBookRouter);
 app.use("/api", getBookDownLoadRouter);
 
-app.listen(process.env.PORT || 3000);
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Сервер запущен на http://localhost:${PORT}`);
+  console.log(`Интерфейс доступен на http://localhost:${PORT}/api/books`);
+});

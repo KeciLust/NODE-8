@@ -24,7 +24,7 @@ router.put("/books/:id", (req, res) => {
   }
 });
 
-// POST для HTML формы (т.к. формы не поддерживают PUT)
+// POST для HTML формы 
 router.post("/books/update/:id", (req, res) => {
   const { id } = req.params;
   const { book } = stor;
@@ -43,7 +43,7 @@ router.post("/books/update/:id", (req, res) => {
     };
     
     // Редирект на страницу просмотра книги
-    res.redirect(`/books/${id}`);
+    res.redirect(`/api/books/${id}`);
   } else {
     res.status(404).send("Книга не найдена");
   }
